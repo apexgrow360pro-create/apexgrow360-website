@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060606">
 <title>Goal tracker</title>
-<meta name="claude:search" content="A dark, phone-first personal goal tracker app with a bottom tab bar for Today, Fitness, Business and Personal. It has a built-in weekly strength and conditioning schedule, a carnivore diet plan with protein targets and a meal rotation, daily habit quests that earn XP, levels with rank titles, unlockable trophies, a monthly revenue boss to defeat, an AI coach that interviews you and builds custom workout, carnivore, business and personal plans with daily and monthly tasks, progress rings, a body weight log, monthly revenue targets versus actuals and a list of business wins. Glass cards on black with champagne and mint accents, like a gamified habit tracker or fitness RPG.">
+<meta name="claude:search" content="A dark, phone-first personal goal tracker app with a bottom tab bar for Today, Fitness, Business and Personal. It has a built-in weekly strength and conditioning schedule, a carnivore diet plan with protein targets and a meal rotation, daily habit quests that earn XP, levels with rank titles, unlockable trophies, a monthly revenue boss to defeat, an AI coach that interviews you and builds custom workout, carnivore, business and personal plans with yearly visions, monthly milestones, daily routines with habit streaks, a set-by-set workout logger with rest timer and personal records, a protein tracker, progress rings, a body weight log, monthly revenue targets versus actuals and a list of business wins. Glass cards on black with champagne and mint accents, like a gamified habit tracker or fitness RPG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -112,7 +112,7 @@ dialog h2{font:700 24px var(--disp);letter-spacing:-.02em;margin-bottom:20px}
 .ring b svg.i{width:24px;height:24px}
 .ladder .row.me{background:rgba(230,207,159,.1)}
 .ladder .row.lock{opacity:.45}
-.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:30;transform:translateX(-50%);padding:10px 20px;border-radius:999px;background:var(--gold);color:#060606;font:700 15px var(--disp);box-shadow:0 12px 32px rgba(0,0,0,.5);animation:pop 2.2s ease forwards;pointer-events:none;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:60;transform:translateX(-50%);padding:10px 20px;border-radius:999px;background:var(--gold);color:#060606;font:700 15px var(--disp);box-shadow:0 12px 32px rgba(0,0,0,.5);animation:pop 2.2s ease forwards;pointer-events:none;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-14px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
 .lvl{position:fixed;inset:0;z-index:40;display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 40%,rgba(230,207,159,.28),rgba(6,6,6,.94));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:up .4s cubic-bezier(.2,.8,.2,1)}
 .lvl .huge{font-size:56px}
@@ -131,6 +131,22 @@ dialog h2{font:700 24px var(--disp);letter-spacing:-.02em;margin-bottom:20px}
 .pulse{width:96px;height:96px;margin:48px auto 28px;border-radius:50%;border:3px solid var(--c);animation:pl 1.4s ease-in-out infinite}
 @keyframes pl{50%{transform:scale(.82);opacity:.5}}
 .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.grp{padding:14px var(--pad) 2px;font-size:13px;font-weight:600;color:var(--gold)}
+.row+.grp{border-top:1px solid var(--faint)}
+.cap svg.i{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.fl{white-space:nowrap;color:#ffb38a}
+.mo{flex:none;width:40px;font:600 14px var(--disp);color:var(--mute)}
+.pbtn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 var(--pad) 16px}
+.pbtn button{min-height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--gold);font:600 15px Inter,sans-serif;cursor:pointer}
+.sets{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center;justify-items:center}
+.sets .hd{font-size:13px;color:var(--mute)}
+.coach .sets input{margin:0;padding:0 6px;min-height:44px;text-align:center;font:600 17px var(--disp);border-radius:10px}
+.coach .sets input.done{background:rgba(168,240,198,.12);border-color:rgba(168,240,198,.4)}
+.coach input.chk{width:28px;height:28px;min-height:0;padding:0;margin:0;border:1.5px solid rgba(255,255,255,.28);border-radius:50%}
+.coach input.chk:checked{border-color:var(--mint)}
+.rest{position:fixed;left:0;right:0;bottom:0;z-index:37;display:flex;align-items:center;gap:8px;padding:12px max(var(--pad),env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:#151515;border-top:1px solid var(--edge)}
+.rest b{display:block;font:700 28px/1 var(--disp);font-variant-numeric:tabular-nums;color:var(--mint)}
+.rest button{min-height:44px;min-width:56px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .fx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -176,6 +192,7 @@ dialog h2{font:700 24px var(--disp);letter-spacing:-.02em;margin-bottom:20px}
 
       <div data-pane="fit-food" hidden>
         <article class="card hero" style="--c:var(--gold)" id="f-target"></article>
+        <div class="card list" id="f-pg" style="margin-top:12px"></div>
         <div class="sec"><h2>Today's meals</h2></div>
         <div class="card list" id="f-today"></div>
         <div class="sec"><h2>Daily rules</h2></div>
@@ -194,6 +211,10 @@ dialog h2{font:700 24px var(--disp);letter-spacing:-.02em;margin-bottom:20px}
         <div class="card list" id="f-wlist"></div>
         <div class="sec"><h2>Fitness goals</h2><button class="add" data-open="goal" data-area="fitness">+ Add</button></div>
         <div class="card list" id="g-fitness"></div>
+        <div class="sec"><h2>Personal records</h2></div>
+        <div class="card list" id="f-prs"></div>
+        <div class="sec"><h2>Workout history</h2></div>
+        <div class="card list" id="f-hist"></div>
       </div>
     </div>
 
@@ -256,6 +277,11 @@ dialog h2{font:700 24px var(--disp);letter-spacing:-.02em;margin-bottom:20px}
   <div class="co-top"><button class="xbtn" data-co="close" aria-label="Close coach">✕</button><span class="bar"><i id="co-bar"></i></span></div>
   <div id="co-body"></div>
 </div></div>
+<div id="wo" class="coach" hidden role="dialog" aria-modal="true" aria-labelledby="wo-t"><div class="app">
+  <div class="co-top"><button class="xbtn" data-wo-x aria-label="Save and close workout">✕</button><div class="grow"><p class="cap" id="wo-time">0:00</p><h2 class="big" id="wo-t" style="margin:0;font-size:22px"></h2></div><button class="add" data-wo-fin style="color:#060606;background:var(--mint);border:0">Finish</button></div>
+  <div id="wo-body" style="padding-bottom:96px"></div>
+</div></div>
+<div id="rest" class="rest" hidden role="timer" aria-live="off"><span class="grow"><span class="cap">Rest</span><b id="rest-t">1:30</b></span><button data-rest="-15" aria-label="15 seconds less">−15</button><button data-rest="15" aria-label="15 seconds more">+15</button><button data-rest="0">Skip</button></div>
 <div id="lvl" class="lvl" hidden role="dialog" aria-modal="true" aria-labelledby="lvl-t"></div>
 
 <dialog id="sheet" aria-labelledby="sh-t">
@@ -321,8 +347,10 @@ const BY=(n=>n.getMonth()===11?n.getFullYear()+1:n.getFullYear())(new Date());
 const Q={
  fitness:[
   ['goal','What is your main fitness goal?','pick',['Lose fat','Build muscle','Lose fat and build muscle','Get stronger','Athletic performance']],
-  ['body','Your current weight and goal weight','text','e.g. 92 kg now, 82 kg goal'],
-  ['about','Age, sex and height','text','e.g. 34, male, 180 cm'],
+  ['vision','Where do you want your body to be by the end of '+BY+'?','area','e.g. 82 kg and lean, squat 140 kg, run 5 km in 25 min'],
+  ['why','Why does that matter to you?','area','What it will change for you'],
+  ['how','How are you planning to get there?','area','e.g. lift 4 times a week, strict carnivore, walk every day'],
+  ['body','Age, sex, height, current and goal weight','text','e.g. 34, male, 180 cm, 92 kg now, 82 kg goal'],
   ['exp','How long have you trained seriously?','pick',['New to it','Under 1 year','1–3 years','3+ years']],
   ['days','How many days a week can you train?','pick',['3','4','5','6']],
   ['time','How long can each session be?','pick',['30–45 min','45–60 min','60–90 min']],
@@ -344,44 +372,54 @@ const Q={
  ],
  personal:[
   ['areas','Which parts of life matter most this year?','multi',['Health & energy','Family','Relationship','Friends','Mindset','Learning','Money','Faith','Fun & travel','Home']],
-  ['goals','Your top personal goals for the next 12 months','area','e.g. read 20 books, run a half marathon, call my parents weekly'],
+  ['vision','Who do you want to be by the end of '+BY+'?','area','Describe the person you are becoming'],
+  ['goals','Your top personal goals for '+BY,'area','e.g. read 20 books, run a half marathon, call my parents weekly'],
   ['why','Why do these matter to you?','area','What changes when you get there'],
+  ['how','How are you planning to achieve them?','area','e.g. read before bed, weekly date night, Sunday planning'],
   ['day','What does a normal day look like?','area','Wake time, work hours, evenings'],
   ['time','Time a day you can give to personal goals','pick',['15 min','30 min','1 hour','2+ hours']],
   ['stuck','What usually gets in the way?','area','e.g. evenings disappear, phone, travel'],
  ],
 };
-const INTRO={fitness:['Build your training and carnivore plan','Your coach asks about your body, schedule and kitchen, then writes a weekly program and meal rotation around you.'],business:['Build your '+BY+' business plan','Your coach asks for your yearly goal and how you plan to get there, then turns it into monthly targets and daily tasks.'],personal:['Build your personal plan','Your coach asks what matters to you and how your days run, then sets goals and small daily habits.']};
+const INTRO={fitness:['Build your '+BY+' fitness plan','Your coach asks where you want your body to be and how you plan to get there, then writes your program, carnivore meals, monthly milestones and daily tasks.'],business:['Build your '+BY+' business plan','Your coach asks for your yearly goal and how you plan to get there, then turns it into monthly targets and daily tasks.'],personal:['Build your '+BY+' personal plan','Your coach asks who you want to become and how you plan to get there, then sets goals, monthly milestones and daily habits that fit your day.']};
 const ROLE={
  fitness:'You are an elite strength coach and carnivore nutrition coach. The user follows a strict carnivore diet: only meat, fish, seafood, eggs, animal fats (butter, ghee, tallow, lard), bone broth, salt and water. Hard cheese and cream only if they said dairy is fine. Never include vegetables, fruit, grains, rice, bread, legumes, nuts, seeds, sugar, sweeteners, seed oils or plant-based products.',
  business:'You are a world-class business growth coach who builds practical, numbers-driven plans.',
  personal:'You are a thoughtful, practical personal performance coach.',
 };
 const FU='Ask the 3 follow-up questions whose answers would most change their plan. Make each specific to what they said, one sentence each. Reply with only JSON: {"questions":["...","...","..."]}';
+const DAILY='"daily":[{"task":"under 60 characters","when":"morning|afternoon|evening","cue":"habit stack, e.g. After my morning coffee"}]';
+const BASE=()=>`"vision":"where they will be by the end of ${BY}, one sentence in their words","identity":"I am someone who … (one sentence)",
+ "strategy":[["Pillar","how, one sentence"]] (3-5, built on how they said they will get there),
+ "kpis":[["Leading metric","target, e.g. 4 sessions a week"]] (3-5),`;
+const MONTHS=ex=>`"months":[12 objects for January to December ${BY}: {"focus":"what to focus on that month","target":"milestone, e.g. ${ex}"}]`;
 const SHAPE={
  fitness:()=>`Build their personalised plan. Reply with only JSON in exactly this shape:
-{"summary":"1-2 sentences on the approach","goalWeight":82,"unit":"kg",
+{"summary":"1-2 sentences on the approach","goalWeight":82,"unit":"kg",${BASE()}
+ ${MONTHS('88 kg, squat 120 kg')},
  "schedule":[exactly 7 objects, Monday to Sunday: {"name":"Upper — strength","focus":"one sentence","ex":[["Barbell bench press","4 × 5","3 min rest"]]}],
  "meals":[exactly 7 arrays, Monday to Sunday, each 1-3 meal strings with portions, e.g. ["4 eggs + 4 slices bacon","Ribeye 400 g with butter"]],
  "diet":[["Rule","one sentence"]] (4-6 carnivore rules: protein, fat, salt, water, organ meats, eating window),
  "training":[["Rule","one sentence"]] (4-6 rules: progressive overload, effort, deload, recovery),
  "goals":[{"title":"measurable goal","due":"YYYY-MM-DD"}] (3-4),
- "daily":["task under 60 characters"] (3-5 things to do every day besides the workout),
+ ${DAILY} (3-5 things to do every day besides the workout, placed in their day),
  "monthly":["task under 60 characters"] (3-4)}
+Write sets as "4 × 5" or "3 × 8–10" and rest as "2 min rest" so they can be logged; cardio uses a duration like "30 min".
 Train on exactly the number of days they chose; other days are rest or walking. Fit sessions to their time, equipment and injuries, with best-practice, results-driven programming. Meals are strictly carnivore.`,
  business:()=>`Their currency is ${S().cur}. Build their plan for ${BY}. Reply with only JSON in exactly this shape:
 {"summary":"1-2 sentences","year":${BY},"yearGoal":500000,"vision":"why it matters, one sentence in their words",
  "strategy":[["Pillar","how, one sentence"]] (3-5, built on how they said they will get there and fixing their bottleneck),
  "months":[12 numbers: revenue targets for January to December ${BY}, a realistic ramp from current revenue, summing to yearGoal],
  "kpis":[["Leading metric","target, e.g. 20 a day"]] (3-5),
- "daily":["task under 60 characters"] (4-6 concrete actions for every workday that drive the KPIs),
+ ${DAILY} (4-6 concrete actions for every workday that drive the KPIs),
  "monthly":["task under 60 characters"] (4-6, e.g. review numbers, launch an offer),
  "goals":[{"title":"measurable milestone","due":"YYYY-MM-DD"}] (3-5 across the year)}
 Fit the daily tasks to their hours and team.`,
- personal:()=>`Build their personal plan. Reply with only JSON in exactly this shape:
-{"summary":"1-2 sentences","vision":"one sentence",
+ personal:()=>`Build their personal plan for ${BY}. Reply with only JSON in exactly this shape:
+{"summary":"1-2 sentences",${BASE()}
+ ${MONTHS('finished book 2, first 10 km run')},
  "goals":[{"title":"measurable goal","due":"YYYY-MM-DD"}] (3-5),
- "daily":["habit under 60 characters"] (3-5, fitting the time they have),
+ ${DAILY} (3-5 small habits that fit the time they have and their normal day),
  "monthly":["task under 60 characters"] (3-4)}`,
 };
 const BAN=/\b(rice|bread|pasta|oats?|potato(es)?|fruits?|berr(y|ies)|banana|apple|vegetables?|veg|veggies|salad|broccoli|spinach|avocado|beans?|lentils?|nuts?|almonds?|seeds?|sugar|honey|quinoa|corn|tortilla|toast|juice|olive|oil)\b/i;
@@ -413,10 +451,13 @@ const BADGES=[
  ['coach','Game plan','Finish all 3 coach interviews','crown',s=>[s.plans,3]],
  ['tasks50','Executor','Complete 50 daily tasks','star',s=>[s.tasks,50]],
  ['mt10','Long game','Complete 10 monthly tasks','money',s=>[s.mt,10]],
+ ['habit21','Habit locked in','21-day streak on a daily task','star',s=>[s.taskBest,21]],
+ ['pr1','New PR','Beat your best set on a lift','train',s=>[s.prs,1]],
+ ['pr10','Record breaker','10 personal records','train',s=>[s.prs,10]],
  ['lvl5','Beast mode','Reach level 5','crown',s=>[s.level,5]],
  ['lvl10','Apex','Reach level 10','crown',s=>[s.level,10]],
 ];
-const EARN=[['Coach plan','Finish an interview and accept the plan',100],['Daily task','Each task from your plan',15],['Monthly task','Each monthly task from your plan',50],['Train','Complete the day\'s session',40],['Carnivore','A fully carnivore day',20],['Protein, water, sleep','Each habit you hit',10],['Perfect day','Bonus for all 5 quests',30],['Goal progress','1 XP per % of progress',100],['Goal completed','Replaces progress XP',250],['Weigh-in','Each weekly weigh-in',15],['Revenue month','For logging a month',20],['Boss defeated','Hit a monthly revenue target',300],['Business win','Each achievement you log',100]];
+const EARN=[['Personal record','Beat your best set on any lift',25],['Coach plan','Finish an interview and accept the plan',100],['Daily task','Each task from your plan',15],['Monthly task','Each monthly task from your plan',50],['Train','Complete the day\'s session',40],['Carnivore','A fully carnivore day',20],['Protein, water, sleep','Each habit you hit',10],['Perfect day','Bonus for all 5 quests',30],['Goal progress','1 XP per % of progress',100],['Goal completed','Replaces progress XP',250],['Weigh-in','Each weekly weigh-in',15],['Revenue month','For logging a month',20],['Boss defeated','Hit a monthly revenue target',300],['Business win','Each achievement you log',100]];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -457,12 +498,16 @@ const meals=()=>{const p=items['plan-fitness'];return p&&Array.isArray(p.meals)&
 const mDoc=(m=ymd().slice(0,7))=>items['mt-'+m]||{id:'mt-'+m,kind:'mtasks',month:m,done:{}};
 const str=(x,n=120)=>typeof x==='string'||typeof x==='number'?String(x).trim().slice(0,n):'';
 const pairs=(a,n)=>(Array.isArray(a)?a:[]).slice(0,n).map(x=>Array.isArray(x)?[str(x[0],60),str(x[1],180)]:[str(x&&(x.title||x.name||x.metric),60),str(x&&(x.detail||x.how||x.target),180)]).filter(x=>x[0]);
-const tasks=a=>(Array.isArray(a)?a:[]).slice(0,6).map(x=>str(x&&typeof x==='object'?x.task||x.title:x,90)).filter(Boolean);
+const WHEN=['morning','afternoon','evening'];
+const tasks=a=>(Array.isArray(a)?a:[]).slice(0,6).map(x=>x&&typeof x==='object'?{t:str(x.task||x.title,90),when:WHEN.includes(x.when)?x.when:'',cue:str(x.cue,90)}:{t:str(x,90),when:'',cue:''}).filter(x=>x.t);
+const tk=x=>typeof x==='string'?{t:x,when:'',cue:''}:x; // plans saved before routines were plain strings
 function clean(a,j){
   j=j&&typeof j==='object'?j:{};
   const p={id:'plan-'+a,kind:'plan',area:a,at:ymd(),summary:str(j.summary,320),
     goals:(Array.isArray(j.goals)?j.goals:[]).slice(0,5).map(g=>({title:str(g&&g.title,90),due:/^\d{4}-\d{2}-\d{2}$/.test(g&&g.due)?g.due:''})).filter(g=>g.title),
-    daily:tasks(j.daily),monthly:tasks(j.monthly),answers:{...co.ans},follow:co.fu.map((q,i)=>[q,co.fua[i]||''])};
+    daily:tasks(j.daily),monthly:tasks(j.monthly).map(x=>x.t),answers:{...co.ans},follow:co.fu.map((q,i)=>[q,co.fua[i]||'']),
+    year:+j.year||BY,vision:str(j.vision,220),identity:str(j.identity,160),strategy:pairs(j.strategy,5),kpis:pairs(j.kpis,5),
+    months:(Array.isArray(j.months)?j.months:[]).slice(0,12).map(m=>Array.isArray(m)?[str(m[0],100),str(m[1],70)]:m&&typeof m==='object'?[str(m.focus||m.title,100),str(m.target,70)]:[str(m,100),'']).filter(m=>m[0])};
   if(a==='fitness'){
     p.schedule=Array.isArray(j.schedule)&&j.schedule.length===7?j.schedule.map((d,i)=>({d:PLAN[i].d,name:str(d&&d.name,40)||'Session',focus:str(d&&d.focus,180),
       ex:(Array.isArray(d&&d.ex)?d.ex:[]).slice(0,10).map(e=>Array.isArray(e)?[str(e[0],70),str(e[1],30),str(e[2],70)]:[str(e&&e.name,70),str(e&&e.sets,30),str(e&&(e.note||e.rest),70)]).filter(e=>e[0])})):null;
@@ -472,12 +517,36 @@ function clean(a,j){
     p.goalWeight=+j.goalWeight>0?+j.goalWeight:'';p.unit=j.unit==='lb'?'lb':'kg';
   }
   if(a==='business'){
-    p.year=+j.year||BY;p.yearGoal=Math.max(0,Math.round(+j.yearGoal||0));p.vision=str(j.vision,220);p.strategy=pairs(j.strategy,5);p.kpis=pairs(j.kpis,5);
+    p.yearGoal=Math.max(0,Math.round(+j.yearGoal||0));
     p.months=Array.isArray(j.months)&&j.months.length===12?j.months.map(n=>Math.max(0,Math.round(+n||0))):null;
   }
-  if(a==='personal')p.vision=str(j.vision,220);
   if(!p.daily.length&&!p.goals.length)throw {code:'invalid_json'};
   return p;
+}
+
+/* ---------- workouts ---------- */
+const parseT=x=>{const m=String(x).match(/(\d+)\s*[×x]\s*(\d+)(?:\s*[–-]\s*(\d+))?/);return m?{sets:+m[1],reps:+(m[3]||m[2])}:null};
+const restSec=x=>{const m=String(x).match(/(\d+(?:\.\d+)?)\s*(?:[–-]\s*\d+\s*)?min/);if(m)return Math.round(m[1]*60);const n=String(x).match(/(\d+)\s*s\b/);return n?+n[1]:90};
+const e1=s=>+s.w*(1+ +s.r/30); // Epley estimated one-rep max
+function lastFor(n,date){
+  for(const x of all('workout').filter(x=>x.date<date).sort((a,b)=>b.date.localeCompare(a.date))){const e=(x.ex||[]).find(e=>e.n.toLowerCase()===n.toLowerCase());if(e&&(e.sets||[]).some(s=>s.ok))return e}
+  return null;
+}
+function suggest(tg,last){
+  const t=parseT(tg),ok=last?last.sets.filter(s=>s.ok&&+s.w>0):[];if(!t||!ok.length)return null;
+  const w=Math.max(...ok.map(s=>+s.w)),up=ok.length>=t.sets&&ok.every(s=>+s.r>=t.reps);
+  return {w:up?+(w+(S().unit==='lb'?5:2.5)).toFixed(1):w,up};
+}
+function records(){
+  const r={};
+  for(const w of all('workout'))for(const e of w.ex||[])for(const s of e.sets||[])if(s.ok&&+s.w>0&&+s.r>0){const v=e1(s),k=e.n.toLowerCase();if(!r[k]||v>r[k].v)r[k]={n:e.n,w:+s.w,r:+s.r,v,date:w.date}}
+  return Object.values(r).sort((a,b)=>b.v-a.v);
+}
+function streakOf(k){
+  const d=new Date();let n=0;
+  if(!(dayDoc(ymd(d)).t||{})[k])d.setDate(d.getDate()-1);
+  while((dayDoc(ymd(d)).t||{})[k]){n++;d.setDate(d.getDate()-1)}
+  return n;
 }
 
 /* ---------- derived ---------- */
@@ -500,15 +569,19 @@ function weekDone(){
   return out;
 }
 function game(){
-  const s={xp:0,ticks:0,perfect:0,best:0,maxWeek:0,sessions:0,goalsDone:0,onTarget:0,wins:0,weighs:0,tasks:0,mt:0,plans:0};
-  let run=0,last=null;const wk={};
+  const s={xp:0,ticks:0,perfect:0,best:0,maxWeek:0,sessions:0,goalsDone:0,onTarget:0,wins:0,weighs:0,tasks:0,mt:0,plans:0,taskBest:0,prs:0};
+  let run=0,last=null;const wk={},tr={},best={};
   for(const d of all('day').sort((a,b)=>a.date.localeCompare(b.date))){
     const c=d.c||{};let n=0;
     for(const k in XP)if(c[k]){s.xp+=XP[k];n++}
     s.ticks+=n;if(n===5){s.xp+=30;s.perfect++}
-    for(const k in d.t||{})if(d.t[k]){s.tasks++;s.xp+=15}
+    for(const k in d.t||{})if(d.t[k]){s.tasks++;s.xp+=15;const o=tr[k]||(tr[k]={run:0,last:null});o.run=o.last&&Math.round((parse(d.date)-parse(o.last))/864e5)===1?o.run+1:1;o.last=d.date;s.taskBest=Math.max(s.taskBest,o.run)}
     if(c.carni){run=last&&Math.round((parse(d.date)-parse(last))/864e5)===1?run+1:1;last=d.date;s.best=Math.max(s.best,run)}
     if(c.workout){s.sessions++;const dt=parse(d.date),i=dow(dt);if(i<6){dt.setDate(dt.getDate()-i);const key=ymd(dt);wk[key]=(wk[key]||0)+1;s.maxWeek=Math.max(s.maxWeek,wk[key])}}
+  }
+  for(const w of all('workout').sort((a,b)=>a.date.localeCompare(b.date)))for(const e of w.ex||[]){
+    const k=e.n.toLowerCase(),top=Math.max(0,...(e.sets||[]).filter(x=>x.ok&&+x.w>0&&+x.r>0).map(e1));
+    if(!top)continue;if(best[k]&&top>best[k]+1e-9){s.prs++;s.xp+=25}best[k]=Math.max(best[k]||0,top);
   }
   for(const g of all('goal')){if(g.done){s.goalsDone++;s.xp+=250}else s.xp+=clamp(g.progress)}
   for(const r of all('rev')){s.xp+=20;if(+r.target>0&&+r.actual>=+r.target){s.onTarget++;s.xp+=300}}
@@ -545,9 +618,10 @@ function feedback(G){
     const nb=G.unlocked.filter(id=>!base.unlocked.includes(id)),gain=G.xp-base.xp;
     if(G.level>base.level)levelUp(G);
     else if(nb.length){toast('Trophy unlocked: '+BADGES.find(b=>b[0]===nb[0])[1]);confetti()}
+    else if(G.prs>base.prs){toast('New personal record · +25 XP');confetti()}
     else if(gain>0)toast('+'+gain+' XP');
   }
-  base={xp:G.xp,level:G.level,unlocked:G.unlocked};
+  base={xp:G.xp,level:G.level,unlocked:G.unlocked,prs:G.prs};
 }
 const avg=a=>a.length?Math.round(a.reduce((n,g)=>n+(g.done?100:clamp(g.progress)),0)/a.length):0;
 
@@ -590,10 +664,11 @@ function render(){
   $('#t-hero').innerHTML=`<p class="cap" style="color:var(--mint)">Today's session · ${p.d}</p>
     <h2 class="big" style="margin:6px 0 6px">${esc(p.name)}</h2><p class="cap">${esc(p.focus)}</p>
     <div class="ex" style="margin-top:8px">${exRows(p)}</div>
-    <button class="btn${dd.c.workout?' on':''}" id="t-done" data-workout>${dd.c.workout?'Session complete ✓':'Complete session · +40 XP'}</button>`;
+    ${p.ex.some(e=>parseT(e[1]))?`<div class="acts" style="margin-top:20px"><button class="btn" data-wo="${dow(now)}">${items['wo-'+today]?'Continue workout':'Start workout'}</button><button class="btn ghost${dd.c.workout?' on':''}" id="t-done" data-workout>${dd.c.workout?'Done ✓':'Mark done'}</button></div>`
+    :`<button class="btn${dd.c.workout?' on':''}" id="t-done" data-workout>${dd.c.workout?'Session complete ✓':'Complete session · +40 XP'}</button>`}`;
   const n=HABITS.filter(h=>dd.c[h[0]]).length;
   $('#t-checks').innerHTML=`<div class="row" style="cursor:default">${ring(n*20,'var(--mint)',n+'/5',56)}<span class="grow"><span class="t">${n===5?'Perfect day · +30 XP bonus':n?'Keep going':'Start your day'}</span><span class="cap">${n===5?'All quests complete':'Clear all 5 for a +30 XP bonus'}</span></span></div>`+
-    HABITS.map(([k,l])=>`<label class="row"><span class="grow"><span class="t">${esc(l)}</span>${k==='protein'&&t?`<span class="cap">${t.p} g today</span>`:k==='carni'?'<span class="cap">Meat, fish, eggs, butter, salt, water</span>':''}</span><span class="xp">+${XP[k]}</span><input type="checkbox" class="chk" id="h-${k}" data-habit="${k}" ${dd.c[k]?'checked':''} aria-label="${esc(l)}"></label>`).join('');
+    HABITS.map(([k,l])=>`<label class="row"><span class="grow"><span class="t">${esc(l)}</span>${k==='protein'&&t?`<span class="cap">${t.p} g today</span>`:k==='carni'?'<span class="cap">Meat, fish, eggs, butter, salt, water</span>':''}</span><span class="xp">+${XP[k]}</span><input type="checkbox" class="chk" id="h-${k}" data-habit="${k}" ${dd.c[k]?'checked':''} aria-label="${esc(l)}"></label>`).join('')+proteinBox();
   const sk=streak(),wn=wk.slice(0,6).filter(Boolean).length;
   $('#t-stats').innerHTML=[
     ['Carnivore streak',sk+(sk===1?' day':' days'),'In a row'],
@@ -611,12 +686,13 @@ function render(){
   // fitness · training
   $('#f-days').innerHTML=WK.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===pick}" aria-label="${x.d}: ${esc(x.name)}">${x.d}<span class="${wk[i]?'y':''}"></span></button>`).join('');
   const P=WK[pick];
-  $('#f-day').innerHTML=`<p class="cap" style="color:var(--mint)">${P.d}${pick===dow()?' · Today':''} · ${P.ex.length} blocks</p><h2 class="big" style="margin:6px 0">${esc(P.name)}</h2><p class="cap">${esc(P.focus)}</p><div class="ex" style="margin-top:8px">${exRows(P)}</div>`;
+  $('#f-day').innerHTML=`<p class="cap" style="color:var(--mint)">${P.d}${pick===dow()?' · Today':''} · ${P.ex.length} blocks</p><h2 class="big" style="margin:6px 0">${esc(P.name)}</h2><p class="cap">${esc(P.focus)}</p><div class="ex" style="margin-top:8px">${exRows(P)}</div>${P.ex.some(e=>parseT(e[1]))?`<button class="btn" data-wo="${pick}">${items['wo-'+today]?'Continue today’s workout':pick===dow()?'Start workout':'Do this workout today'}</button>`:''}`;
   // fitness · nutrition
   $('#f-target').innerHTML=t?`<p class="cap" style="color:var(--gold)">Daily protein target</p><p class="huge" style="margin:8px 0 4px">${t.p} g</p><p class="cap">1 g per lb of goal body weight</p>
     <div class="tiles" style="margin-top:20px">${[['Fat',t.f+' g'],['Calories','≈ '+t.kcal],['Fatty meat','≈ '+t.meat+' g'],['Meals','2 a day']].map(([a,b])=>`<div><p class="cap">${a}</p><p class="num" style="font-size:22px">${b}</p></div>`).join('')}</div>
     <button class="btn ghost" data-open="settings">Change goal weight</button>`
     :`<p class="cap" style="color:var(--gold)">Daily targets</p><h2 class="big" style="margin:6px 0 8px">Set your goal weight</h2><p class="cap">You'll get daily protein, fat and calorie targets for your carnivore plan.</p><button class="btn" data-open="settings">Set goal weight</button>`;
+  $('#f-pg').innerHTML=proteinBox();$('#f-pg').hidden=!t;
   $('#f-today').innerHTML=ML[dow()].map((m,i)=>`<div class="row"><span class="idx">${i+1}</span><span class="grow t">${esc(m)}</span></div>`).join('');
   $('#f-week').innerHTML=ML.map(([a,...b],i)=>`<div class="row"${i===dow()?' style="background:rgba(230,207,159,.08)"':''}><span class="idx"${i===dow()?' style="background:var(--gold);color:#060606"':''}>${PLAN[i].d[0]}</span><span class="grow"><span class="t">${esc(a)}</span><span class="cap">${esc(b.join(' · '))}</span></span></div>`).join('');
   // fitness · progress
@@ -625,6 +701,10 @@ function render(){
     $('#f-weight').innerHTML=`<div class="head"><div class="grow"><p class="cap" style="color:var(--mint)">Current weight</p><p class="huge" style="margin:8px 0 4px">${esc(last)} <span style="font-size:20px;color:var(--mute)">${s.unit}</span></p><p class="cap">${ws.length>1?(ch2>0?'+':'')+ch2.toFixed(1)+' '+s.unit+' since '+esc(fmtD(ws[ws.length-1].date)):'First weigh-in'}${g?' · goal '+g+' '+s.unit:''}</p></div>${g?ring(pc,'var(--mint)',Math.round(pc)+'%',72):''}</div>`;
   }else $('#f-weight').innerHTML=`<p class="cap" style="color:var(--mint)">Body weight</p><h2 class="big" style="margin:6px 0 8px">Log your first weigh-in</h2><p class="cap">Weigh once a week, same day, first thing in the morning.</p><button class="btn" data-open="weight">Log weight</button>`;
   $('#f-wlist').innerHTML=list(ws.slice(0,12).map((w,i)=>{const pv=ws[i+1],d=pv?w.v-pv.v:0;return `<button class="row" data-open="weight" data-id="${esc(w.id)}"><span class="grow"><span class="t">${esc(fmtD(w.date))}</span>${pv?`<span class="cap">${d>0?'+':''}${d.toFixed(1)} ${s.unit}</span>`:''}</span><span class="end">${esc(w.v)} ${s.unit}</span>${chev}</button>`}),'No weigh-ins yet.');
+
+  const rc=records();
+  $('#f-prs').innerHTML=list(rc.slice(0,10).map(r=>`<div class="row" style="cursor:default"><span class="grow"><span class="t">${esc(r.n)}</span><span class="cap">${esc(fmtD(r.date))} · est. max ${Math.round(r.v)} ${s.unit}</span></span><span class="end">${esc(r.w)} ${s.unit} × ${esc(r.r)}</span></div>`),'Log a workout and your best sets show up here.');
+  $('#f-hist').innerHTML=list(all('workout').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(w=>{const ok=(w.ex||[]).flatMap(e=>e.sets||[]).filter(x=>x.ok),vol=ok.reduce((n,x)=>n+(+x.w||0)*(+x.r||0),0);return `<div class="row" style="cursor:default"><span class="grow"><span class="t">${esc(w.name)}</span><span class="cap">${esc(fmtD(w.date))} · ${ok.length} sets</span></span><span class="end">${vol?Math.round(vol).toLocaleString()+' '+s.unit:''}</span></div>`}),'No workouts logged yet. Tap Start workout on a training day.');
 
   // business
   const revs=all('rev').sort((a,b)=>b.month.localeCompare(a.month));
@@ -654,29 +734,76 @@ function render(){
   $('#t-coach').hidden=!missing.length;
   $('#t-coach').innerHTML=`<p class="cap" style="color:var(--gold)">Your AI coach</p><h2 class="big" style="margin:6px 0 8px">Build a plan around you</h2><p class="cap">Answer a few questions per area. Your coach writes your workouts, carnivore meals, revenue targets and daily tasks.</p>
     <div class="list" style="margin:12px calc(-1*var(--pad)) calc(-1*var(--pad))">${AREAS.map(([a,l,c])=>`<button class="row" data-coach="${a}"><span class="dot" style="--c:${c}"></span><span class="grow t">${l}</span>${items['plan-'+a]?'<span class="cap">Done ✓</span>':'<span class="xp">+100</span>'}${chev}</button>`).join('')}</div>`;
-  const tk=dd.t||{},T=AREAS.flatMap(([a,l,c])=>{const pl=items['plan-'+a];return pl?pl.daily.map((t,i)=>({k:a+'-'+i,t,l,c})):[]});
+  const tkd=dd.t||{},T=AREAS.flatMap(([a,l,c])=>{const pl=items['plan-'+a];return pl?pl.daily.map((x,i)=>({...tk(x),k:a+'-'+i,l,c})):[]});
   $('#t-taskwrap').hidden=!T.length;
-  $('#t-taskn').textContent=T.filter(x=>tk[x.k]).length+' of '+T.length+' done';
-  $('#t-tasks').innerHTML=T.map(x=>`<label class="row"><span class="dot" style="--c:${x.c}"></span><span class="grow"><span class="t">${esc(x.t)}</span><span class="cap">${x.l}</span></span><span class="xp">+15</span><input type="checkbox" class="chk" id="tk-${x.k}" data-task="${x.k}" ${tk[x.k]?'checked':''} aria-label="${esc(x.t)}"></label>`).join('');
+  $('#t-taskn').textContent=T.filter(x=>tkd[x.k]).length+' of '+T.length+' done';
+  $('#t-tasks').innerHTML=taskList(T,'tk');
   $('#f-plan').innerHTML=planCard('fitness','var(--mint)');
   $('#b-plan').innerHTML=planCard('business','var(--gold)');
   $('#p-plan').innerHTML=planCard('personal','var(--sky)');
   if(f&&document.getElementById(f)&&document.activeElement!==document.getElementById(f))document.getElementById(f).focus();
 }
 const taskRow=(id,k,t,done,kind,xp)=>`<label class="row"><span class="grow t">${esc(t)}</span><span class="xp">${xp}</span><input type="checkbox" class="chk" id="${id}" data-${kind}="${k}" ${done&&done[k]?'checked':''} aria-label="${esc(t)}"></label>`;
+const WL=[['morning','Morning'],['afternoon','Afternoon'],['evening','Evening'],['','Anytime']];
+function taskList(L,pre){
+  const done=dayDoc().t||{},G=WL.map(([w,l])=>[l,L.filter(x=>(x.when||'')===w)]).filter(g=>g[1].length);
+  return G.map(([l,g])=>(G.length>1?`<div class="grp">${l}</div>`:'')+g.map(x=>{const n=streakOf(x.k),cap=[x.l,x.cue].filter(Boolean).map(esc).join(' · ');
+    return `<label class="row">${x.c?`<span class="dot" style="--c:${x.c}"></span>`:''}<span class="grow"><span class="t">${esc(x.t)}</span>${cap||n?`<span class="cap">${cap}${n?`${cap?' · ':''}<span class="fl">${icon('carni','#ffb38a')}${n}-day streak</span>`:''}</span>`:''}</span><span class="xp">+15</span><input type="checkbox" class="chk" id="${pre}-${x.k}" data-task="${x.k}" ${done[x.k]?'checked':''} aria-label="${esc(x.t)}"></label>`}).join('')).join('');
+}
+function proteinBox(){
+  const t=targets();if(!t)return '';const g=+dayDoc().pg||0;
+  return `<div class="row" style="cursor:default">${ring(g/t.p*100,'var(--gold)',g,52)}<span class="grow"><span class="t">Protein ${g} of ${t.p} g</span><span class="cap">${g>=t.p?'Target hit · quest complete':'Log as you eat. Ticks the quest at target.'}</span></span></div><div class="pbtn">${[25,50,100].map(n=>`<button data-pg="${n}">+${n} g</button>`).join('')}<button data-pg="-25" aria-label="Remove 25 grams">−25</button></div>`;
+}
+function addPg(n){const d=dayDoc(),g=Math.max(0,(+d.pg||0)+n),t=targets(),c={...d.c};if(t&&g>=t.p)c.protein=true;save({...d,pg:g,c})}
 function planCard(a,c){
   const p=items['plan-'+a];
   if(!p)return `<article class="card hero" style="--c:${c}"><p class="cap" style="color:${c}">Your AI coach</p><h2 class="big" style="margin:6px 0 8px">${INTRO[a][0]}</h2><p class="cap">${INTRO[a][1]}</p><button class="btn" data-coach="${a}">Start interview · +100 XP</button></article>`;
   const dd=dayDoc(),md=mDoc(),sec=(t,x,body)=>`<div class="sec"><h2>${t}</h2>${x?`<span class="cap">${x}</span>`:''}</div><div class="card list">${body}</div>`;
-  let h=`<article class="card hero" style="--c:${c}"><p class="cap" style="color:${c}">${a==='business'?p.year+' goal':'Your plan'} · built ${esc(fmtD(p.at))}</p>${a==='business'&&p.yearGoal?`<p class="huge" style="margin:8px 0 6px">${money(p.yearGoal)}</p>`:''}${p.vision?`<p class="lead" style="margin:8px 0 6px">${esc(p.vision)}</p>`:''}<p class="cap">${esc(p.summary)}</p></article>`;
-  if(a==='business'){
-    if(p.strategy&&p.strategy.length)h+=sec("How you'll get there",'',p.strategy.map(num).join(''));
-    if(p.kpis&&p.kpis.length)h+=sec('Numbers to hit','',p.kpis.map(([k,v])=>`<div class="row" style="cursor:default"><span class="grow t">${esc(k)}</span><span class="end" style="color:var(--gold)">${esc(v)}</span></div>`).join(''));
-  }
-  if(p.daily.length)h+=sec('Daily tasks','+15 XP each',p.daily.map((t,i)=>taskRow('ak-'+a+'-'+i,a+'-'+i,t,dd.t,'task','+15')).join(''));
+  const Y=p.year||BY,cm=ymd().slice(0,7);
+  let h=`<article class="card hero" style="--c:${c}"><p class="cap" style="color:${c}">${Y} ${a==='business'?'goal':'vision'} · built ${esc(fmtD(p.at))}</p>${a==='business'&&p.yearGoal?`<p class="huge" style="margin:8px 0 6px">${money(p.yearGoal)}</p>`:''}${p.vision?`<p class="${a==='business'?'lead':'big'}" style="margin:8px 0 10px;${a==='business'?'':'font-size:24px'}">${esc(p.vision)}</p>`:''}${p.identity?`<p class="lead" style="color:${c};font-style:italic">“${esc(p.identity)}”</p>`:''}<p class="cap">${esc(p.summary)}</p></article>`;
+  if(p.strategy&&p.strategy.length)h+=sec("How you'll get there",'',p.strategy.map(num).join(''));
+  if(p.kpis&&p.kpis.length)h+=sec('Numbers to hit','',p.kpis.map(([k,v])=>`<div class="row" style="cursor:default"><span class="grow t">${esc(k)}</span><span class="end" style="color:${c}">${esc(v)}</span></div>`).join(''));
+  if(a!=='business'&&p.months&&p.months.length)h+=sec('Monthly milestones','',p.months.map(([f,t],i)=>{const on=Y+'-'+pad(i+1)===cm;return `<div class="row" style="cursor:default${on?';background:rgba(230,207,159,.08)':''}"><span class="mo"${on?` style="color:${c}"`:''}>${new Date(Y,i,1).toLocaleDateString(undefined,{month:'short'})}</span><span class="grow"><span class="t">${esc(f)}</span>${t?`<span class="cap">${esc(t)}</span>`:''}</span>${on?'<span class="xp">Now</span>':''}</div>`}).join(''));
+  if(p.daily.length)h+=sec('Daily routine','+15 XP each',taskList(p.daily.map((x,i)=>({...tk(x),k:a+'-'+i})),'ak-'+a));
   if(p.monthly.length)h+=sec('This month','+50 XP each',p.monthly.map((t,i)=>taskRow('am-'+a+'-'+i,a+'-'+i,t,md.done,'mtask','+50')).join(''));
   return h+`<button class="btn ghost" data-coach="${a}">Redo interview with coach</button>`;
 }
+
+/* ---------- workout logger ---------- */
+let wo=null,rest=null,woT=null;
+function startWo(i){
+  const today=ymd(),old=items['wo-'+today];
+  if(old&&old.ex&&old.ex.length)wo=JSON.parse(JSON.stringify(old));
+  else{const P=week()[i];wo={id:'wo-'+today,kind:'workout',date:today,name:P.name,start:Date.now(),ex:P.ex.map(([n,tg,r])=>{const t=parseT(tg),sg=suggest(tg,lastFor(n,today));return {n,target:tg,rest:restSec(r),timed:!t,sets:Array.from({length:t?t.sets:1},()=>({w:sg?String(sg.w):'',r:t?String(t.reps):'',ok:false}))}})}}
+  $('#wo').hidden=false;document.body.style.overflow='hidden';drawWo();
+  clearInterval(woT);woT=setInterval(woTick,1000);woTick();
+}
+function drawWo(){
+  const u=S().unit;$('#wo-t').textContent=wo.name;
+  $('#wo-body').innerHTML=wo.ex.map((e,ei)=>{
+    const last=lastFor(e.n,wo.date),sg=suggest(e.target,last),done=last?last.sets.filter(x=>x.ok&&x.w):[],ls=!done.length?'':done.every(x=>x.w===done[0].w&&x.r===done[0].r)?`${done.length} ${done.length>1?'sets':'set'} of ${done[0].w} ${u} × ${done[0].r}`:done.map(x=>x.w+'×'+x.r).join(', ');
+    return `<article class="card" style="margin-bottom:12px"><p class="t" style="font-weight:600">${esc(e.n)}</p><p class="cap">${esc(e.target)}${ls?' · Last: '+esc(ls):''}</p>${sg&&sg.up?`<p class="cap" style="color:var(--mint)">You hit every rep last time. Go ${sg.w} ${u}.</p>`:''}
+    <div style="margin-top:12px">${e.timed?`<label class="row" style="padding:0;min-height:44px"><span class="grow t">Done</span><input type="checkbox" class="chk" id="sx-${ei}-0" data-sx="${ei}-0" ${e.sets[0].ok?'checked':''} aria-label="${esc(e.n)} done"></label>`
+    :`<div class="sets"><span class="hd">Set</span><span class="hd">${u}</span><span class="hd">Reps</span><span></span>${e.sets.map((x,si)=>`<span class="idx">${si+1}</span><input inputmode="decimal" data-w="${ei}-${si}" value="${esc(x.w)}" class="${x.ok?'done':''}" aria-label="${esc(e.n)} set ${si+1} weight"><input inputmode="numeric" data-r="${ei}-${si}" value="${esc(x.r)}" class="${x.ok?'done':''}" aria-label="${esc(e.n)} set ${si+1} reps"><input type="checkbox" class="chk" id="sx-${ei}-${si}" data-sx="${ei}-${si}" ${x.ok?'checked':''} aria-label="${esc(e.n)} set ${si+1} done">`).join('')}</div><button class="add" style="margin-top:12px" data-addset="${ei}">+ Add set</button>`}</div></article>`;
+  }).join('')+'<button class="btn" data-wo-fin>Finish workout</button>';
+}
+const mmss=n=>Math.floor(n/60)+':'+pad(Math.max(0,n%60));
+function woTick(){
+  if(!wo)return;
+  $('#wo-time').textContent=mmss(Math.round((Date.now()-(wo.start||Date.now()))/1000));
+  if(rest){const left=Math.ceil((rest.end-Date.now())/1000);
+    if(left<=0){rest=null;$('#rest').hidden=true;toast('Rest done · next set');try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+    else $('#rest-t').textContent=mmss(left);}
+}
+function startRest(sec){rest={end:Date.now()+sec*1000};$('#rest').hidden=false;woTick()}
+function persistWo(){if(wo&&ready)save(JSON.parse(JSON.stringify(wo)))}
+function closeWo(){clearInterval(woT);rest=null;wo=null;$('#rest').hidden=true;$('#wo').hidden=true;document.body.style.overflow=''}
+function finishWo(){
+  if(!ready)return status('Loading…');
+  hold=true;persistWo();if(!dayDoc().c.workout)toggle('workout',true);hold=false;
+  closeWo();render();
+}
+document.addEventListener('input',e=>{const ds=e.target.dataset,k=ds.w||ds.r;if(!wo||!k)return;const[ei,si]=k.split('-').map(Number);wo.ex[ei].sets[si][ds.w?'w':'r']=e.target.value.trim()});
 
 /* ---------- coach ---------- */
 async function getAI(){if(ai===undefined){try{ai=window.claude?await window.claude.use('sample'):null}catch(e){ai=null}}return ai}
@@ -718,17 +845,18 @@ function drawCoach(){
 function preview(p,c){
   const r=(t,cap,end)=>`<div class="row" style="cursor:default"><span class="grow"><span class="t">${esc(t)}</span>${cap?`<span class="cap">${esc(cap)}</span>`:''}</span>${end?`<span class="end">${esc(end)}</span>`:''}</div>`;
   const sec=(t,rows)=>rows.length?`<div class="sec"><h2>${t}</h2></div><div class="card list">${rows.join('')}</div>`:'';
-  let h=`<p class="cap" style="color:${c}">Your ${VIEWS[p.area].toLowerCase()} plan</p><h2 class="${p.area==='business'&&p.yearGoal?'huge':'big'}" id="co-t">${p.area==='business'&&p.yearGoal?esc(money(p.yearGoal))+' in '+p.year:'Here’s your plan'}</h2><p class="lead">${esc(p.summary)}</p>`;
+  let h=`<p class="cap" style="color:${c}">Your ${p.year} ${VIEWS[p.area].toLowerCase()} plan</p><h2 class="${p.area==='business'&&p.yearGoal?'huge':'big'}" id="co-t">${p.area==='business'&&p.yearGoal?esc(money(p.yearGoal))+' in '+p.year:esc(p.vision||'Here’s your plan')}</h2>${p.identity?`<p class="lead" style="color:${c};font-style:italic">“${esc(p.identity)}”</p>`:''}<p class="lead">${esc(p.summary)}</p>`;
+  h+=sec("How you'll get there",(p.strategy||[]).map(([a,b])=>r(a,b)));
+  h+=sec('Numbers to hit',(p.kpis||[]).map(([a,b])=>r(a,'',b)));
+  if(p.area!=='business')h+=sec('Monthly milestones',(p.months||[]).map(([f,t],i)=>r(new Date(p.year,i,1).toLocaleDateString(undefined,{month:'long'})+' · '+f,t)));
   if(p.area==='fitness'){
     h+=sec('Weekly training',(p.schedule||PLAN).map(d=>r(d.d+' · '+d.name,d.ex.map(e=>e[0]).slice(0,4).join(', '))));
     h+=sec('Carnivore meals',(p.meals||MEALS).map((m,i)=>r(PLAN[i].d+' · '+m[0],m.slice(1).join(' · '))));
   }
   if(p.area==='business'){
-    h+=sec("How you'll get there",(p.strategy||[]).map(([a,b])=>r(a,b)));
-    h+=sec('Numbers to hit',(p.kpis||[]).map(([a,b])=>r(a,'',b)));
     if(p.months)h+=sec('Monthly revenue targets',p.months.map((t,i)=>r(new Date(p.year,i,1).toLocaleDateString(undefined,{month:'long'}),'',money(t))));
   }
-  h+=sec('Daily tasks',p.daily.map(t=>r(t)))+sec('Monthly tasks',p.monthly.map(t=>r(t)))+sec('Goals',p.goals.map(g=>r(g.title,g.due?'By '+fmtD(g.due):'')));
+  h+=sec('Daily routine',p.daily.map(x=>{x=tk(x);return r(x.t,[x.when&&x.when[0].toUpperCase()+x.when.slice(1),x.cue].filter(Boolean).join(' · '))}))+sec('Monthly tasks',p.monthly.map(t=>r(t)))+sec('Goals',p.goals.map(g=>r(g.title,g.due?'By '+fmtD(g.due):'')));
   return h+`<div class="acts" style="margin-top:24px"><button class="btn ghost" data-co="start">Redo</button><button class="btn" data-co="accept">Accept · +100 XP</button></div>`;
 }
 function coachErr(e,retry){
@@ -838,10 +966,16 @@ $('#sh-form').addEventListener('submit',e=>{
 function toggle(k,on){const d=dayDoc();save({...d,c:{...d.c,[k]:on}})}
 function toggleTask(k,on){const d=dayDoc();save({...d,t:{...(d.t||{}),[k]:on}})}
 function toggleMonth(k,on){const m=mDoc();save({...m,done:{...(m.done||{}),[k]:on}})}
-document.addEventListener('change',e=>{const ds=e.target.dataset;if(ds.habit)toggle(ds.habit,e.target.checked);else if(ds.task)toggleTask(ds.task,e.target.checked);else if(ds.mtask)toggleMonth(ds.mtask,e.target.checked)});
+document.addEventListener('change',e=>{const ds=e.target.dataset;if(ds.habit)toggle(ds.habit,e.target.checked);else if(ds.task)toggleTask(ds.task,e.target.checked);else if(ds.sx&&wo){const[ei,si]=ds.sx.split('-').map(Number),x=wo.ex[ei],st=x.sets[si];st.ok=e.target.checked;if(st.ok&&!x.timed)startRest(x.rest);drawWo();persistWo();const el=document.getElementById('sx-'+ds.sx);if(el)el.focus()}else if(ds.mtask)toggleMonth(ds.mtask,e.target.checked)});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('dialog'))return;const ds=b.dataset;
   if(b.id==='lvl-x'){$('#lvl').hidden=true;return}
+  if(ds.woX!==undefined){persistWo();return closeWo()}
+  if(ds.woFin!==undefined)return finishWo();
+  if(ds.wo!==undefined)return startWo(+ds.wo);
+  if(ds.addset!==undefined&&wo){const x=wo.ex[+ds.addset],l=x.sets[x.sets.length-1];x.sets.push({w:l?l.w:'',r:l?l.r:'',ok:false});drawWo();return persistWo()}
+  if(ds.rest!==undefined){const n=+ds.rest;if(!n||!rest){rest=null;$('#rest').hidden=true}else rest.end+=n*1000;return woTick()}
+  if(ds.pg!==undefined)return addPg(+ds.pg);
   if(ds.co)return coAct(ds.co);
   if(ds.coach)return openCoach(ds.coach);
   if(ds.pick!==undefined&&co){co.ans[Q[co.a][co.i][0]]=ds.pick;for(const o of document.querySelectorAll('[data-pick]'))o.setAttribute('aria-pressed',o===b);setTimeout(()=>{if(co&&co.ph==='q')coAct('next')},180);return}
@@ -861,7 +995,7 @@ function route(){
   render();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lvl').hidden)$('#lvl').hidden=true;else if(co)closeCoach()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lvl').hidden)$('#lvl').hidden=true;else if(co)closeCoach();else if(wo){persistWo();closeWo()}}});
 panes();route();
 
 /* ---------- load: your account when opened on Claude, this browser otherwise ---------- */
