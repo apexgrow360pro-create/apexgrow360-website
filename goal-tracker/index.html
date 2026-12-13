@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal tracker</title>
+<meta name="claude:search" content="A personal goal tracker with tabs for fitness, business and personal goals. It has a built-in weekly strength and conditioning schedule, a carnivore diet plan with protein targets and meal rotation, daily habit check-ins, a body weight log, monthly revenue targets versus actuals and a list of business wins. Black and white with a mint accent, like a habit tracker or OKR dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mute:light-dark(#5a5a5a,#a3a3a3);--line:light-dark(#e2e2e2,#2a2a2a);--card:light-dark(#f5f5f5,#141414);--acc:light-dark(#0a0a0a,#b8f5d0);--fbg:light-dark(#b8f5d0,#111);--fink:light-dark(#0a0a0a,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:16px}h3{font-size:19px;margin-bottom:10px}
+p{margin:0 0 12px}.mute{color:var(--mute)}small,.small{font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+header b{font-family:"Space Grotesk";font-size:20px;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+#sync{font-size:13px;color:var(--mute);width:100%}
+@media(min-width:760px){#sync{width:auto;order:3}}
+.field{background:var(--fbg);color:var(--fink)}
+.field .mute{color:inherit;opacity:.75}
+section{padding-block:clamp(28px,5vw,48px);border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.two{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border-radius:14px;padding:20px}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.stat .big{font-size:clamp(32px,5vw,44px);display:block;margin:4px 0}
+ul{list-style:none;margin:0;padding:0}
+.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.ex li span{text-align:end;font-weight:600;white-space:nowrap}
+.ex li em{grid-column:1/-1;font-style:normal;font-size:13px;opacity:.75}
+.checks label{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;margin:0}
+.field input[type=checkbox]{accent-color:#0a0a0a}
+button,.btn{font:600 15px Inter,sans-serif;border:0;border-radius:10px;padding:0 16px;min-height:44px;background:var(--ink);color:var(--bg);cursor:pointer}
+.field button{background:var(--fink);color:var(--fbg)}
+button.ghost{background:transparent;color:inherit;border:1px solid var(--line);padding:0 12px}
+button.x{background:transparent;color:var(--mute);min-width:44px;padding:0;font-size:20px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
+form input[name=title],form input[name=text]{flex:1 1 220px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.bar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.field .bar{background:color-mix(in srgb,currentColor 20%,transparent)}.field .bar i{background:currentColor}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.goal .t{font-weight:600}.goal.done .t{text-decoration:line-through;color:var(--mute)}
+.goal .p{grid-column:2/3;display:flex;gap:10px;align-items:center}
+.goal input[type=range]{flex:1;accent-color:var(--acc);min-height:32px}
+.empty{color:var(--mute);padding:12px 0}
+.row{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .bar{grid-column:1/3}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{background:var(--card);color:var(--ink);display:grid;align-content:center;text-align:start;padding:10px;min-height:72px;border-radius:12px;font-size:13px;line-height:1.25}
+.days button b{font-size:15px}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.strip i{display:block;aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--acc) var(--v),var(--line))}
+.strip span{font-size:11px;text-align:center;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags li{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.now td{background:var(--fbg);color:var(--fink)}
+.hero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));padding-block:clamp(28px,5vw,56px)}
+[hidden]{display:none!important}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;font-weight:600}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <b>Goal tracker</b>
+  <nav aria-label="Sections">
+    <a href="#today">Today</a><a href="#fitness">Fitness</a><a href="#business">Business</a><a href="#personal">Personal</a>
+  </nav>
+  <span id="sync" role="status">Loading…</span>
+</div></header>
+
+<main>
+<!-- TODAY -->
+<div id="v-today" data-view>
+  <div class="field"><div class="wrap hero">
+    <div>
+      <p class="mute" id="t-date"></p>
+      <h1 id="t-title">Today's session</h1>
+      <p class="mute" id="t-focus" style="margin-top:8px"></p>
+      <ul class="ex" id="t-ex"></ul>
+      <p style="margin-top:16px"><button id="t-done" data-workout>Mark session done</button></p>
+    </div>
+    <div>
+      <h3>Daily check-in</h3>
+      <div class="checks" id="t-checks"></div>
+      <h3 style="margin-top:20px">Last 14 days</h3>
+      <div class="strip" id="t-strip"></div>
+    </div>
+  </div></div>
+  <section><div class="wrap">
+    <div class="stats" id="t-stats"></div>
+  </div></section>
+  <section><div class="wrap grid" id="t-goals"></div></section>
+</div>
+
+<!-- FITNESS -->
+<div id="v-fitness" data-view hidden>
+  <section><div class="wrap">
+    <h2>Weekly training schedule</h2>
+    <p class="mute">Upper/lower strength split, 2 hypertrophy days, zone 2 and interval conditioning, 1 full rest day. Built for strength, muscle and fat loss together.</p>
+    <div class="days" id="f-days"></div>
+    <div class="two" style="margin-top:24px">
+      <div class="card"><h3 id="f-name"></h3><p class="mute small" id="f-focus"></p><ul class="ex" id="f-ex"></ul></div>
+      <div><h3>Rules that drive results</h3><ul class="ex" id="f-rules"></ul></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Carnivore diet plan</h2>
+    <div class="two">
+      <div>
+        <h3>Your daily targets</h3>
+        <form id="f-set" onsubmit="return false">
+          <label class="f">Units<select data-set="unit" id="s-unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
+          <label class="f">Goal body weight<input type="number" inputmode="decimal" min="30" max="400" step="0.1" data-set="goal" id="s-goal" placeholder="e.g. 80"></label>
+        </form>
+        <div class="stats" id="f-targets"></div>
+        <ul class="ex" id="f-diet-rules" style="margin-top:16px"></ul>
+      </div>
+      <div>
+        <h3>Eat</h3><ul class="tags" id="f-eat"></ul>
+        <h3 style="margin-top:20px">Optional, if you tolerate it</h3><ul class="tags" id="f-opt"></ul>
+        <h3 style="margin-top:20px">Never</h3><ul class="tags" id="f-avoid"></ul>
+      </div>
+    </div>
+    <h3 style="margin-top:32px">7-day meal rotation</h3>
+    <p class="mute small">Two meals a day. Portions are a starting point: scale them until you hit your protein target and feel full.</p>
+    <table class="stack"><thead><tr><th>Day</th><th>Meal 1</th><th>Meal 2</th></tr></thead><tbody id="f-meals"></tbody></table>
+    <p class="mute small" style="margin-top:12px">Talk to your doctor before a big diet change if you take medication or have a medical condition.</p>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div>
+      <h2>Body weight</h2>
+      <form data-add="weight"><input type="date" name="date" required aria-label="Date"><input type="number" name="v" inputmode="decimal" step="0.1" min="20" max="400" required placeholder="Weight" aria-label="Weight"><button>Log</button></form>
+      <div id="f-wsum"></div>
+      <ul id="f-wlist"></ul>
+    </div>
+    <div>
+      <h2>Fitness goals</h2>
+      <form data-add="goal" data-area="fitness"><input name="title" required placeholder="e.g. Bench press 100 kg × 5" aria-label="Goal"><input type="date" name="due" aria-label="Target date"><button>Add</button></form>
+      <ul id="g-fitness"></ul>
+    </div>
+  </div></section>
+</div>
+
+<!-- BUSINESS -->
+<div id="v-business" data-view hidden>
+  <div class="field"><div class="wrap" style="padding-block:clamp(28px,5vw,48px)">
+    <p class="mute" id="b-year"></p>
+    <h1 id="b-head">Revenue</h1>
+    <div class="stats" id="b-stats" style="margin-top:24px"></div>
+  </div></div>
+  <section><div class="wrap two">
+    <div>
+      <h2>Revenue targets</h2>
+      <form onsubmit="return false">
+        <label class="f">Currency<select data-set="cur" id="s-cur"><option>USD</option><option>INR</option><option>GBP</option><option>EUR</option><option>AED</option><option>AUD</option><option>CAD</option></select></label>
+        <label class="f">Annual target (<span id="b-yr2"></span>)<input type="number" inputmode="numeric" min="0" step="1" data-set="annual" id="s-annual" placeholder="e.g. 500000"></label>
+      </form>
+      <form data-add="rev"><input type="month" name="month" required aria-label="Month"><input type="number" name="target" min="0" step="1" required placeholder="Target" aria-label="Monthly target"><input type="number" name="actual" min="0" step="1" placeholder="Achieved" aria-label="Achieved revenue"><button>Save month</button></form>
+      <p class="mute small">Save the same month again to update it.</p>
+      <div id="b-rev"></div>
+    </div>
+    <div>
+      <h2>Main goals</h2>
+      <form data-add="goal" data-area="business"><input name="title" required placeholder="e.g. Sign 10 new retainer clients" aria-label="Goal"><input type="date" name="due" aria-label="Target date"><button>Add</button></form>
+      <ul id="g-business"></ul>
+      <h2 style="margin-top:40px">Achievements</h2>
+      <form data-add="win"><input type="date" name="date" required aria-label="Date"><input name="text" required placeholder="e.g. Closed first $10k month" aria-label="Achievement"><button>Add</button></form>
+      <ul id="b-wins"></ul>
+    </div>
+  </div></section>
+</div>
+
+<!-- PERSONAL -->
+<div id="v-personal" data-view hidden>
+  <section><div class="wrap two">
+    <div>
+      <h2>Personal goals</h2>
+      <form data-add="goal" data-area="personal"><input name="title" required placeholder="e.g. Read 24 books this year" aria-label="Goal"><input type="date" name="due" aria-label="Target date"><button>Add</button></form>
+      <ul id="g-personal"></ul>
+    </div>
+    <div class="card"><h3>How to set goals that stick</h3><ul class="ex">
+      <li>Make it measurable: a number and a date.</li>
+      <li>Keep 3–5 active goals per area, not 15.</li>
+      <li>Move the progress slider every Sunday when you plan the week.</li>
+      <li>When a goal is done, tick it and add it as a business achievement if it counts.</li>
+    </ul></div>
+  </div></section>
+</div>
+</main>
+
+<script>
+{
+const PLAN=[
+ {d:'Mon',name:'Upper — strength',focus:'Heavy compound pressing and pulling. Add weight when every set hits the top of the range.',ex:[['Barbell bench press','4 × 5','3 min rest'],['Barbell row','4 × 6','2–3 min rest'],['Standing overhead press','3 × 6–8','2 min rest'],['Weighted pull-up','3 × 6–8','2 min rest'],['Face pull','3 × 15','60 s rest']]},
+ {d:'Tue',name:'Lower — strength',focus:'Heavy squat and hinge for strength and leg muscle.',ex:[['Back squat','4 × 5','3 min rest'],['Romanian deadlift','3 × 8','2 min rest'],['Walking lunge','3 × 10 each leg','90 s rest'],['Lying leg curl','3 × 10–12','60 s rest'],['Plank','3 × 45 s','45 s rest']]},
+ {d:'Wed',name:'Zone 2 + mobility',focus:'Easy aerobic work you can talk through. Builds the engine and speeds recovery.',ex:[['Incline walk, bike or rower at conversational pace','40 min',''],['Hip, upper back and shoulder mobility','15 min','']]},
+ {d:'Thu',name:'Upper — hypertrophy',focus:'Moderate weight, higher reps, 1–2 reps short of failure.',ex:[['Incline dumbbell press','4 × 8–10','2 min rest'],['Lat pulldown','4 × 8–12','90 s rest'],['Seated cable row','3 × 10–12','90 s rest'],['Dumbbell lateral raise','4 × 12–15','60 s rest'],['Incline dumbbell curl','3 × 10–12','60 s rest'],['Cable triceps pushdown','3 × 10–12','60 s rest']]},
+ {d:'Fri',name:'Lower — power & hypertrophy',focus:'Deadlift heavy, then volume for legs and glutes.',ex:[['Conventional deadlift','3 × 5','3 min rest'],['Leg press','3 × 10–12','2 min rest'],['Bulgarian split squat','3 × 8–10 each leg','90 s rest'],['Barbell hip thrust','3 × 10','90 s rest'],['Standing calf raise','4 × 12–15','60 s rest'],['Hanging leg raise','3 × 12','60 s rest']]},
+ {d:'Sat',name:'Conditioning',focus:'Short, hard intervals for fat loss and heart health.',ex:[['Easy warm-up','10 min',''],['Intervals: 30 s hard, 90 s easy (bike, rower or sled)','8 rounds',''],['Farmer carry','4 × 40 m','90 s rest'],['Cool-down walk','10 min','']]},
+ {d:'Sun',name:'Rest & recover',focus:'No training. Walk, sleep and plan the week.',ex:[['Easy walk outdoors','8,000–10,000 steps',''],['Sleep','8 h+',''],['Plan meals, sessions and goals for the week','15 min','']]},
+];
+const RULES=[
+ ['Progressive overload','When every set hits the top of the rep range, add 2.5 kg / 5 lb next session.'],
+ ['Effort','Stop 1–2 reps short of failure on big lifts; the last set of isolation work can go to failure.'],
+ ['Warm-up','5 min easy cardio, then 2–3 lighter ramp-up sets before the first lift.'],
+ ['Deload','Every 6th week: same exercises, half the sets, about 60% of the weight.'],
+ ['Stalls','If a lift stalls for 3 sessions, drop 10% and build back up.'],
+ ['Recovery','8,000+ steps a day and 7–9 hours of sleep. Results are built while you recover.'],
+];
+const EAT=['Ribeye','NY strip','Chuck roast','80/20 ground beef','Lamb','Bison','Pork belly','Sugar-free bacon','Salmon','Sardines','Mackerel','Shrimp & shellfish','Eggs','Beef liver','Bone broth','Butter','Ghee','Beef tallow','Salt','Water'];
+const OPT=['Hard cheese','Heavy cream','Black coffee','Sparkling water'];
+const AVOID=['Vegetables','Fruit','Grains & bread','Rice & pasta','Beans & lentils','Nuts & seeds','Sugar & sweeteners','Seed oils','Processed meat with sugar or fillers','Milk','Alcohol','Sauces & condiments'];
+const DIET=[
+ ['Meals','2 meals a day inside a 6–8 hour window. Eat until full, not stuffed.'],
+ ['Fat','Roughly equal grams of fat and protein: choose fatty cuts, cook in butter or tallow.'],
+ ['Salt','Salt food to taste. First 4 weeks add ½–1 tsp salt in water daily to avoid fatigue and cramps.'],
+ ['Water','About 3 litres a day; more on training days.'],
+ ['Organs','100–150 g beef liver once or twice a week for vitamin A, B12, folate and copper.'],
+];
+const MEALS=[
+ ['4 eggs + 4 slices bacon','Ribeye 400 g with butter'],
+ ['Ground beef patties 300 g + 3 eggs','Salmon 300 g pan-fried in butter'],
+ ['Sirloin 250 g + 3 eggs','Lamb chops 350 g'],
+ ['4 eggs + beef liver 120 g','Ribeye 400 g'],
+ ['Pork belly 200 g + 3 eggs','Ground beef 350 g + mug of bone broth'],
+ ['2 tins sardines + 4 eggs','NY strip 400 g with tallow'],
+ ['Slow-cooked chuck roast 400 g','Ribeye 350 g + 2 eggs, or shrimp 300 g'],
+];
+const HABITS=[['carni','100% carnivore — meat, fish, eggs only'],['protein','Hit protein target'],['water','3 L water + salt'],['workout','Training session done'],['sleep','7+ hours sleep']];
+const AREAS=[['fitness','Fitness'],['business','Business'],['personal','Personal']];
+const LS='goal-tracker.v1';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const fmtD=s=>parse(s).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const fmtM=s=>parse(s).toLocaleDateString(undefined,{month:'short',year:'numeric'});
+const dow=(d=new Date())=>(d.getDay()+6)%7;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clamp=n=>Math.max(0,Math.min(100,n));
+
+let items={},db=null,ready=false,pick=dow();
+const q={};
+const all=k=>Object.values(items).filter(x=>x&&x.kind===k);
+const S=()=>({unit:'kg',cur:'USD',...(items.settings||{})});
+const dayDoc=(d=ymd())=>items['day-'+d]||{id:'day-'+d,kind:'day',date:d,c:{}};
+const money=n=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:S().cur,maximumFractionDigits:0}).format(n||0)}catch(e){return String(n||0)}};
+const status=t=>{$('#sync').textContent=t};
+
+function persist(){try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){status('Could not save in this browser')}}
+function fail(e){status(e&&e.code==='quota_exceeded'?'Storage is full — delete some old entries':'Not saved — check your connection and try again')}
+function write(id,fn){
+  if(!ready){status('Still loading your data — try again in a moment');return false}
+  render();
+  if(!db){persist();return true}
+  status('Saving…');
+  q[id]=(q[id]||Promise.resolve()).then(fn).then(()=>status('Saved to your account'),fail);
+  return true;
+}
+const save=it=>{if(!ready)return write();items[it.id]=it;write(it.id,()=>db.collection('items').doc(it.id).set(it))};
+const del=id=>{if(!ready)return write();delete items[id];write(id,()=>db.collection('items').doc(id).delete())};
+
+/* ---------- render ---------- */
+function goalRows(area){
+  const g=all('goal').filter(x=>x.area===area).sort((a,b)=>(a.done-b.done)||String(a.due||'9').localeCompare(String(b.due||'9')));
+  if(!g.length)return '<li class="empty">No goals yet. Add your first one above.</li>';
+  return g.map(x=>`<li class="goal${x.done?' done':''}">
+    <input type="checkbox" id="d-${esc(x.id)}" data-done="${esc(x.id)}" ${x.done?'checked':''} aria-label="Mark done: ${esc(x.title)}">
+    <div><div class="t">${esc(x.title)}</div>${x.due?`<div class="small mute">Target ${esc(fmtD(x.due))}</div>`:''}</div>
+    <button class="x" data-del="${esc(x.id)}" aria-label="Delete goal ${esc(x.title)}">×</button>
+    <div class="p"><input type="range" min="0" max="100" step="5" id="p-${esc(x.id)}" data-prog="${esc(x.id)}" value="${clamp(+x.progress||0)}" aria-label="Progress for ${esc(x.title)}"><span class="small">${x.done?100:clamp(+x.progress||0)}%</span></div>
+  </li>`).join('');
+}
+function exList(p){return p.ex.map(([n,s,r])=>`<li>${esc(n)}<span>${esc(s)}</span>${r?`<em>${esc(r)}</em>`:''}</li>`).join('')}
+function targets(){
+  const s=S(),ws=all('weight').sort((a,b)=>a.date.localeCompare(b.date));
+  const base=+s.goal||+(ws.length&&ws[ws.length-1].v)||0;
+  if(!base)return null;
+  const kg=s.unit==='lb'?base/2.2046:base;
+  const p=Math.round(kg*2.2/5)*5;
+  return {p,f:p,kcal:Math.round((p*4+p*9)/50)*50,meat:Math.round(p/0.17/50)*50};
+}
+function streak(){
+  let d=new Date(),n=0;
+  if(!dayDoc(ymd(d)).c.carni)d.setDate(d.getDate()-1);
+  while(dayDoc(ymd(d)).c.carni){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function weekWorkouts(){
+  const d=new Date();d.setDate(d.getDate()-dow(d));let n=0;
+  for(let i=0;i<=Math.min(dow(),5);i++){if(dayDoc(ymd(d)).c.workout)n++;d.setDate(d.getDate()+1)}
+  return n;
+}
+function render(){
+  const f=document.activeElement&&document.activeElement.id;
+  const s=S(),now=new Date(),today=ymd(now),p=PLAN[dow(now)],dd=dayDoc(today),t=targets();
+  const yr=now.getFullYear(),mon=yr+'-'+pad(now.getMonth()+1);
+
+  // today
+  $('#t-date').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  $('#t-title').textContent=p.name;
+  $('#t-focus').textContent=p.focus;
+  $('#t-ex').innerHTML=exList(p);
+  $('#t-done').textContent=dd.c.workout?'Session done ✓':'Mark session done';
+  $('#t-checks').innerHTML=HABITS.map(([k,l])=>`<label><input type="checkbox" id="h-${k}" data-habit="${k}" ${dd.c[k]?'checked':''}>${esc(k==='protein'&&t?`Hit protein target (${t.p} g)`:l)}</label>`).join('');
+  let strip='',lab='';
+  for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const c=dayDoc(ymd(d)).c,n=HABITS.filter(h=>c[h[0]]).length;
+    strip+=`<i style="--v:${n*20}%" title="${ymd(d)}: ${n} of 5"></i>`;lab+=`<span>${'MTWTFSS'[dow(d)]}</span>`}
+  $('#t-strip').innerHTML=strip+lab;
+  const rm=items['rev-'+mon],act=all('goal').filter(g=>!g.done);
+  $('#t-stats').innerHTML=[
+    ['Carnivore streak',(n=>n+(n===1?' day':' days'))(streak()),'Consecutive fully carnivore days'],
+    ['Workouts this week',weekWorkouts()+' / 6','Mon–Sat sessions'],
+    ['Revenue this month',rm?money(rm.actual):money(0),rm?`of ${money(rm.target)} target`:'No target set yet'],
+    ['Active goals',act.length,AREAS.map(([a,l])=>l+' '+act.filter(g=>g.area===a).length).join(' · ')],
+  ].map(([a,b,c])=>`<div class="stat"><div class="small mute">${a}</div><span class="big">${esc(b)}</span><div class="small mute">${esc(c)}</div></div>`).join('');
+  $('#t-goals').innerHTML=AREAS.map(([a,l])=>{
+    const g=all('goal').filter(x=>x.area===a&&!x.done).slice(0,4);
+    return `<div class="card"><h3>${l} goals</h3>${g.length?g.map(x=>`<div style="margin:12px 0"><div>${esc(x.title)}</div><span class="bar"><i style="width:${clamp(+x.progress||0)}%"></i></span></div>`).join(''):'<p class="empty">Nothing active.</p>'}<a href="#${a}" class="small" style="color:inherit">Open ${l.toLowerCase()} →</a></div>`;
+  }).join('');
+
+  // fitness
+  $('#f-days').innerHTML=PLAN.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===pick}"><b>${x.d}${i===dow()?' · today':''}</b>${esc(x.name)}</button>`).join('');
+  $('#f-name').textContent=PLAN[pick].d+' — '+PLAN[pick].name;
+  $('#f-focus').textContent=PLAN[pick].focus;
+  $('#f-ex').innerHTML=exList(PLAN[pick]);
+  $('#f-targets').innerHTML=t?[['Protein',t.p+' g'],['Fat',t.f+' g'],['Calories','≈ '+t.kcal],['Fatty meat','≈ '+t.meat+' g']].map(([a,b])=>`<div class="stat card"><div class="small mute">${a}</div><span class="big">${b}</span></div>`).join('')+'<p class="small mute" style="grid-column:1/-1">Protein at 1 g per lb of goal weight. Meat is raw fatty cuts (eggs and fish count toward it).</p>':'<p class="mute">Enter your goal body weight (or log your weight below) to get daily protein and fat targets.</p>';
+  for(const [id,k] of [['#s-unit','unit'],['#s-goal','goal'],['#s-cur','cur'],['#s-annual','annual']])if(f!==$(id).id)$(id).value=s[k]??'';
+  const ws=all('weight').sort((a,b)=>b.date.localeCompare(a.date));
+  $('#f-wlist').innerHTML=ws.length?ws.slice(0,12).map((w,i)=>{const pv=ws[i+1],dlt=pv?(w.v-pv.v):0;return `<li class="row"><span>${esc(fmtD(w.date))}</span><b>${esc(w.v)} ${s.unit}</b><span><span class="small mute">${pv?(dlt>0?'+':'')+dlt.toFixed(1):''}</span><button class="x" data-del="${esc(w.id)}" aria-label="Delete entry">×</button></span></li>`}).join(''):'<li class="empty">No entries yet. Weigh in once a week, same day and time.</li>';
+  if(ws.length>1){const first=ws[ws.length-1].v,last=ws[0].v,g=+s.goal;
+    $('#f-wsum').innerHTML=`<p><b>${(last-first>0?'+':'')+(last-first).toFixed(1)} ${s.unit}</b> <span class="mute">since ${esc(fmtD(ws[ws.length-1].date))}</span></p>`+(g&&first!==g?`<span class="bar" style="margin-bottom:12px"><i style="width:${clamp((first-last)/(first-g)*100)}%"></i></span>`:'');
+  }else $('#f-wsum').innerHTML='';
+
+  // business
+  const revs=all('rev').sort((a,b)=>b.month.localeCompare(a.month));
+  const ytd=revs.filter(r=>r.month.startsWith(yr+'-')),ya=ytd.reduce((n,r)=>n+(+r.actual||0),0),yt=ytd.reduce((n,r)=>n+(+r.target||0),0),an=+s.annual||0;
+  $('#b-year').textContent=yr+' revenue';
+  $('#b-yr2').textContent=yr;
+  $('#b-head').textContent=an?`${money(ya)} of ${money(an)} — ${Math.round(ya/an*100)}% of the year's target`:`${money(ya)} earned in ${yr}`;
+  $('#b-stats').innerHTML=[
+    ['Year to date',money(ya),an?`<span class="bar"><i style="width:${clamp(ya/an*100)}%"></i></span>`:'Set an annual target below'],
+    ['This month',money(rm&&rm.actual),rm?`${Math.round((+rm.actual||0)/(+rm.target||1)*100)}% of ${money(rm.target)}`:'No target for this month'],
+    ['Monthly targets hit',ytd.filter(r=>+r.actual>=+r.target&&+r.target>0).length+' / '+ytd.length,'Months logged this year'],
+    ['Behind or ahead',(ya-yt>=0?'+':'−')+money(Math.abs(ya-yt)),'Versus the monthly targets so far'],
+  ].map(([a,b,c])=>`<div class="stat"><div class="small mute">${a}</div><span class="big">${b}</span><div class="small mute">${c}</div></div>`).join('');
+  $('#b-rev').innerHTML=revs.length?revs.slice(0,24).map(r=>{const pc=(+r.actual||0)/(+r.target||1)*100;return `<div class="row"><b>${esc(fmtM(r.month))}</b><span class="small">${money(r.actual)} / ${money(r.target)} · ${Math.round(pc)}%</span><button class="x" data-del="${esc(r.id)}" aria-label="Delete ${esc(fmtM(r.month))}">×</button><span class="bar"><i style="width:${clamp(pc)}%"></i></span></div>`}).join(''):'<p class="empty">No months yet. Add this month\'s target to start.</p>';
+  const wins=all('win').sort((a,b)=>b.date.localeCompare(a.date));
+  $('#b-wins').innerHTML=wins.length?wins.map(w=>`<li class="row"><span class="small mute">${esc(fmtD(w.date))}</span><span>${esc(w.text)}</span><button class="x" data-del="${esc(w.id)}" aria-label="Delete achievement">×</button></li>`).join(''):'<li class="empty">Log every win: new client, record month, hire, launch.</li>';
+
+  for(const [a] of AREAS)$('#g-'+a).innerHTML=goalRows(a);
+  if(f&&document.getElementById(f)&&document.activeElement!==document.getElementById(f))document.getElementById(f).focus();
+}
+
+/* ---------- static content ---------- */
+$('#f-rules').innerHTML=RULES.map(([a,b])=>`<li><b>${a}</b><em>${b}</em></li>`).join('');
+$('#f-diet-rules').innerHTML=DIET.map(([a,b])=>`<li><b>${a}</b><em>${b}</em></li>`).join('');
+$('#f-eat').innerHTML=EAT.map(x=>`<li>${x}</li>`).join('');
+$('#f-opt').innerHTML=OPT.map(x=>`<li>${x}</li>`).join('');
+$('#f-avoid').innerHTML=AVOID.map(x=>`<li>${x}</li>`).join('');
+$('#f-meals').innerHTML=MEALS.map(([a,b],i)=>`<tr${i===dow()?' class="now"':''}><td data-l="Day"><b>${PLAN[i].d}</b></td><td data-l="Meal 1">${a}</td><td data-l="Meal 2">${b}</td></tr>`).join('');
+for(const el of document.querySelectorAll('input[type=date]'))el.value=ymd();
+const mi=document.querySelector('input[type=month]');mi.value=ymd().slice(0,7);
+
+/* ---------- events ---------- */
+function toggle(k,v){const d=dayDoc();save({...d,c:{...d.c,[k]:v}})}
+document.addEventListener('change',e=>{
+  const el=e.target,ds=el.dataset;
+  if(ds.habit)toggle(ds.habit,el.checked);
+  else if(ds.done&&items[ds.done])save({...items[ds.done],done:el.checked});
+  else if(ds.prog&&items[ds.prog])save({...items[ds.prog],progress:+el.value});
+  else if(ds.set){const v=el.value.trim();save({...S(),id:'settings',kind:'settings',[ds.set]:el.type==='number'?(v===''?'':+v):v})}
+});
+document.addEventListener('input',e=>{const ds=e.target.dataset;if(ds.prog)e.target.nextElementSibling.textContent=e.target.value+'%'});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+  if(ds.del!==undefined)del(ds.del);
+  else if(ds.day!==undefined){pick=+ds.day;render()}
+  else if(ds.workout!==undefined)toggle('workout',!dayDoc().c.workout);
+});
+document.addEventListener('submit',e=>{
+  const fm=e.target,k=fm.dataset.add;if(!k)return;e.preventDefault();
+  const v=Object.fromEntries(new FormData(fm));let it;
+  if(k==='goal')it={id:'g-'+uid(),kind:'goal',area:fm.dataset.area,title:v.title.trim(),due:v.due||'',progress:0,done:false};
+  else if(k==='weight')it={id:'w-'+v.date,kind:'weight',date:v.date,v:+v.v};
+  else if(k==='rev')it={id:'rev-'+v.month,kind:'rev',month:v.month,target:+v.target,actual:+v.actual||0};
+  else if(k==='win')it={id:'win-'+uid(),kind:'win',date:v.date,text:v.text.trim()};
+  if(!it||(it.title===''||it.text===''))return;
+  save(it);
+  if(ready)for(const el of fm.querySelectorAll('input[name=title],input[name=text],input[name=v],input[name=target],input[name=actual]'))el.value='';
+});
+
+/* ---------- routing ---------- */
+function route(){
+  const v=['today','fitness','business','personal'].includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.id!=='v-'+v;
+  for(const a of document.querySelectorAll('nav a'))if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+route();render();
+
+/* ---------- storage: your account when opened on Claude, this browser otherwise ---------- */
+function goLocal(){
+  try{items=JSON.parse(localStorage.getItem(LS))||{}}catch(e){items={}}
+  ready=true;status('Saved in this browser only');render();
+}
+(async()=>{
+  if(!window.claude)return goLocal();
+  status('Connecting…');
+  let d=null;try{d=await window.claude.use('db')}catch(e){}
+  if(!d)return goLocal();
+  db=d;
+  const timer=setTimeout(()=>status("Can't reach your saved data yet — still trying"),10000);
+  db.collection('items').onSnapshot(s=>{
+    items=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+    if(!s.metadata.fromCache){clearTimeout(timer);if(!ready){ready=true;status('Synced to your account')}}
+    render();
+  },()=>{clearTimeout(timer);status('Your saved data is unavailable right now')});
+})();
+}
+</script>
+</body>
+</html>
